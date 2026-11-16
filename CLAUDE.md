@@ -151,6 +151,11 @@ Paths in this subsection are relative to `lgu/`.
     `services.html#charter` instead, so there is only one number to keep
     current. `calatravaBranded: false` means a national NBC form with a blank
     LGU header, which is correct: the applicant writes in the municipality.
+  - `data/site.json`'s `downloads` block — heading, lede and button for the
+    homepage Downloads section. **The card list itself comes from
+    `forms.json`, not from here**, so it cannot advertise a category with no
+    forms behind it; if `forms.json` has no groups the whole section stays
+    hidden.
   - `data/offices.json` — per-office profiles (mandate / vision / mission /
     key functions / services / programmes / staff / statistics), **rendered as
     expandable panels on `about.html#departments-section`**. A department card
@@ -186,6 +191,8 @@ Paths in this subsection are relative to `lgu/`.
 - **Pages**: `index.html`, `about.html` (Government — elected officials +
   offices/departments), `about-us.html` (three tabs: History / Barangays /
   Map),
+  `index.html` also carries a **Downloads** section (`#downloads`) that
+  signposts `services.html#forms`.
   `services.html` (Public Services, four tabs: Citizen's Charter explainer /
   Charter directory / services by category / Forms & Permits), `barangays.html`,
   `transparency.html`, `news.html`, `contact.html` (office directory only),
@@ -210,6 +217,12 @@ Paths in this subsection are relative to `lgu/`.
   `view-transition-name` so the frozen header doesn't cross-fade. Browsers
   without the API get a one-off fade-up of `main` from
   `initPageTransition()`. Both are disabled under `prefers-reduced-motion`.
+- **Back to top** is a floating button (`buildBackToTop()` in `assets/app.js`,
+  `.to-top`), appended to `<body>` on every page and revealed past 0.6 of a
+  viewport. It used to be a link inside the sticky page-title strip, which
+  only exists on pages with a hero and only after you scroll past one — so the
+  homepage, the longest page, never had one. Clicking it also moves focus to
+  `#main`, since scrolling alone leaves a keyboard user at the bottom.
 - **Sticky chrome**: `.site-head` (top bar + nav + a compact page-title strip)
   is `position:sticky`. The strip is built in `buildPageBar()` from each
   page's own `<h1>`/breadcrumb and reveals itself once the page hero scrolls

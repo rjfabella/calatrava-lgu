@@ -82,6 +82,63 @@ municipal government.
   device is scoped to the archived repo, so the content editor cannot publish
   until it is replaced.
 
+## 2026-11-16, eighth pass — UI fixes, including one regression I shipped
+
+**I broke the elected-officials grid in the sixth pass and it went live.**
+Rewriting `about.html`'s boot block to load `offices.json` alongside
+`officials.json`, I dropped the line that renders `d.elected` — so the
+Government page shipped with **no elected officials at all**, not merely
+missing portraits. Restored. **The lesson: when replacing a whole boot block,
+diff it against the old one rather than rewriting from memory**; the
+office-panel tests I wrote at the time checked `.dept-card` and never asserted
+that `.official` existed, so a green suite hid an empty section.
+
+**`.lead-official` had been dead since 28ba55a**, separately from that. The
+class and its CSS have existed since the first build and `MEMORY.md` has long
+said the Mayor and Vice Mayor render as wide cards, but the renderer stopped
+applying it when it was rewritten for the Government restructure. Re-applied
+to the first two, **and resized**: the grid is four-up, so at the original
+`170px` photo column the Mayor's portrait came out *smaller* than a
+councillor's, inverting the hierarchy the wide card exists to create. Now
+250px with a green top rule.
+
+**Forms rows were leaving dead space.** `.doc-row`'s text block was
+`flex:0 1 auto`, so it wrapped at its content width and left up to 79px empty
+before the Download label. One rule — `.doc-row>span:not(.doc-go){flex:1 1
+auto;min-width:0}` — fixes it; the worst gap is now 16px. This applies to
+`transparency.html` too, which uses the same row markup.
+
+**Back to top is now a floating button** (`buildBackToTop()`, `.to-top`) on
+every page, instead of a link inside the sticky page-title strip. The strip
+only exists on pages with a hero and only once you scroll past it, so the
+homepage — the longest page on the site — never offered one at all. 48px
+target, appears past 0.6 of a viewport, and **moves focus to `#main`**, since
+scrolling alone would leave a keyboard user still at the bottom of the page.
+
+**New Downloads section on the LGU homepage** (`#downloads`), signposting
+`services.html#forms`. The heading/lede/button come from `site.json`, but
+**the card list is built from `forms.json`** with live counts, so it cannot
+advertise a category that has no forms; with no groups the section stays
+hidden entirely. Two gotchas met on the way: `index.html` had **no `esc`
+helper** (the other two pages each declare their own, and `app.js` must not
+declare one globally or those page-level `const esc` declarations would
+collide in the shared global scope), and `.btn-primary` is white-on-dark for
+the eLGU band, so on a light section it needs the solid treatment.
+
+**Fixed in passing: the homepage overflowed 26px sideways at 375px.** The
+`.stat` tiles are grid items, whose default `min-width:auto` floors them at
+the width of "11,342" set at 2.5rem plus 3.5rem of padding — wider than half a
+phone screen. Now `min-width:0` with reduced padding and a 2rem figure. This
+was pre-existing and contradicts the "no horizontal scroll" claim in the
+2026-09-10 audit, so **the audit's mobile findings are stale for `index.html`;
+re-run the sweep rather than trusting it.**
+
+Verified: 13 officials with 13 unbroken portraits and 2 lead cards, Downloads
+renders 2 cards with live counts, back-to-top hidden at top and working on
+scroll, 33 Transparency links resolve, no WCAG AA contrast failures, zero text
+under 12.5px across all nine pages, no overflow at 375px on any page checked,
+no console errors.
+
 ## 2026-11-16, seventh pass — MASSO parsed; the MDRRMO file was something else
 
 **MASSO is parsed** — mandate, vision, mission and seven services, from

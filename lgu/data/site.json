@@ -1,37 +1,120 @@
 {
-  "name": "Municipality of Calatrava",
-  "province": "Romblon",
-  "country": "Republic of the Philippines",
-  "tagline": "Serving the people of Calatrava with integrity, transparency, and progress.",
-  "motto": "Abante pang gador, Calatrava!",
-  "heroEyebrow": "Official Government Portal",
-  "heroTitle": "A municipality that <em>works for you</em>",
-  "heroSub": "Access public services, stay informed on local news and ordinances, and connect with your local government — all in one place.",
-  "heroSlides": ["assets/hero/Calatrava_Aerial_web.jpg"],
-  "elgu": { "title": "Know before you go", "text": "The Citizen's Charter lists every service the Municipality offers — what to bring, what it costs, and how long it takes — so you only make the trip once.", "cta": "Open Public Services", "href": "services.html#charter" },
-  "stats": [
-    { "num": "7", "label": "Barangays" },
-    { "num": "11,342", "label": "Population · 2020" },
-    { "num": "Tablas", "label": "Island" },
-    { "num": "24", "suffix": "/7", "label": "Emergency Response" }
-  ],
-  "quickServices": [
-    { "id": "civil", "title": "Civil Registry", "desc": "Birth, marriage & death certificates and corrections.", "href": "services.html#admin", "icon": "doc" },
-    { "id": "business", "title": "Business Permit", "desc": "New permits, renewals, and barangay clearances.", "href": "services.html#business", "icon": "store" },
-    { "id": "health", "title": "Health Services", "desc": "Rural health unit, vaccinations, and assistance.", "href": "services.html#health", "icon": "health" },
-    { "id": "help", "title": "Citizen Help Desk", "desc": "Questions, requests, and feedback to the LGU.", "href": "contact.html", "icon": "help" }
-  ],
-  "programs": [
-    { "tag": "Health", "title": "Universal Health Care Caravan", "desc": "Free medical missions and check-ups rotating across all 7 barangays." },
-    { "tag": "Livelihood", "title": "Calatrava Livelihood Program", "desc": "Skills training, starter kits, and support for local entrepreneurs and farmers." },
-    { "tag": "Infrastructure", "title": "Farm-to-Market Roads", "desc": "Ongoing road concreting connecting upland barangays to the town center." }
-  ],
-  "_recognitionsNote": "Each entry may carry a `logo` path to the issuing agency's official mark in assets/logos/. Until that file exists the line `icon` renders instead, so entries stay safe to publish. Do NOT show an agency logo until the LGU confirms it actually holds that status — a seal next to an unverified claim reads as a false certification.",
-  "recognitions": [
-    { "name": "Seal of Good Local Governance", "sub": "DILG", "icon": "award", "logo": "assets/logos/DILG_SGLG.png" },
-    { "name": "Full Disclosure Policy", "sub": "DILG", "icon": "doc", "logo": "assets/logos/dilg.png" },
-    { "name": "NPC Registered", "sub": "Data Privacy Act", "icon": "shield", "logo": "assets/logos/NPC_Logo_1.webp" },
-    { "name": "eGovPH Ready", "sub": "DICT", "icon": "online", "logo": "assets/logos/dict.png" }
-  ],
-  "_elguNote": "Was 'Online Services are here'. Changed 2026-09-24: the LGU has no transactional online services yet, so the band now points at the Citizen's Charter, which is real. Restore an online-services message only when something is actually live."
+ "name": "Municipality of Calatrava",
+ "province": "Romblon",
+ "country": "Republic of the Philippines",
+ "tagline": "Serving the people of Calatrava with integrity, transparency, and progress.",
+ "motto": "Abante pang gador, Calatrava!",
+ "heroEyebrow": "Official Government Portal",
+ "heroTitle": "A municipality that <em>works for you</em>",
+ "heroSub": "Access public services, stay informed on local news and ordinances, and connect with your local government — all in one place.",
+ "heroSlides": [
+  "assets/hero/Calatrava_Aerial_web.jpg"
+ ],
+ "elgu": {
+  "title": "Know before you go",
+  "text": "The Citizen's Charter lists every service the Municipality offers — what to bring, what it costs, and how long it takes — so you only make the trip once.",
+  "cta": "Open Public Services",
+  "href": "services.html#charter"
+ },
+ "downloads": {
+  "title": "Forms you can fill in before you come",
+  "text": "Download and print the application form you need, so you arrive with it already filled in.",
+  "cta": "Go to Forms & Permits",
+  "href": "services.html#forms"
+ },
+ "_downloadsNote": "The homepage Downloads section renders its card list from data/forms.json, not from here - this block only carries the heading, lede and button. If forms.json has no groups the whole section stays hidden rather than advertising downloads that do not exist.",
+ "stats": [
+  {
+   "num": "7",
+   "label": "Barangays"
+  },
+  {
+   "num": "11,342",
+   "label": "Population · 2020"
+  },
+  {
+   "num": "Tablas",
+   "label": "Island"
+  },
+  {
+   "num": "24",
+   "suffix": "/7",
+   "label": "Emergency Response"
+  }
+ ],
+ "quickServices": [
+  {
+   "id": "civil",
+   "title": "Civil Registry",
+   "desc": "Birth, marriage & death certificates and corrections.",
+   "href": "services.html#admin",
+   "icon": "doc"
+  },
+  {
+   "id": "business",
+   "title": "Business Permit",
+   "desc": "New permits, renewals, and barangay clearances.",
+   "href": "services.html#business",
+   "icon": "store"
+  },
+  {
+   "id": "health",
+   "title": "Health Services",
+   "desc": "Rural health unit, vaccinations, and assistance.",
+   "href": "services.html#health",
+   "icon": "health"
+  },
+  {
+   "id": "help",
+   "title": "Citizen Help Desk",
+   "desc": "Questions, requests, and feedback to the LGU.",
+   "href": "contact.html",
+   "icon": "help"
+  }
+ ],
+ "programs": [
+  {
+   "tag": "Health",
+   "title": "Universal Health Care Caravan",
+   "desc": "Free medical missions and check-ups rotating across all 7 barangays."
+  },
+  {
+   "tag": "Livelihood",
+   "title": "Calatrava Livelihood Program",
+   "desc": "Skills training, starter kits, and support for local entrepreneurs and farmers."
+  },
+  {
+   "tag": "Infrastructure",
+   "title": "Farm-to-Market Roads",
+   "desc": "Ongoing road concreting connecting upland barangays to the town center."
+  }
+ ],
+ "_recognitionsNote": "Each entry may carry a `logo` path to the issuing agency's official mark in assets/logos/. Until that file exists the line `icon` renders instead, so entries stay safe to publish. Do NOT show an agency logo until the LGU confirms it actually holds that status — a seal next to an unverified claim reads as a false certification.",
+ "recognitions": [
+  {
+   "name": "Seal of Good Local Governance",
+   "sub": "DILG",
+   "icon": "award",
+   "logo": "assets/logos/DILG_SGLG.png"
+  },
+  {
+   "name": "Full Disclosure Policy",
+   "sub": "DILG",
+   "icon": "doc",
+   "logo": "assets/logos/dilg.png"
+  },
+  {
+   "name": "NPC Registered",
+   "sub": "Data Privacy Act",
+   "icon": "shield",
+   "logo": "assets/logos/NPC_Logo_1.webp"
+  },
+  {
+   "name": "eGovPH Ready",
+   "sub": "DICT",
+   "icon": "online",
+   "logo": "assets/logos/dict.png"
+  }
+ ],
+ "_elguNote": "Was 'Online Services are here'. Changed 2026-09-24: the LGU has no transactional online services yet, so the band now points at the Citizen's Charter, which is real. Restore an online-services message only when something is actually live."
 }

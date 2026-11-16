@@ -62,11 +62,12 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;
 // Every official is rendered at the same size — the Mayor and Vice Mayor are
 // identified by their role label, not by a bigger tile. Both are absent from
 // the Offices & Departments grid below for the same reason: they lead here.
-function renderOfficial(o){
+function renderOfficial(o, i){
   const photo = o.photo
     ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}" loading="lazy" onerror="this.parentElement.innerHTML=monogram('${(o.name||'').replace(/'/g,'')}')">`
     : monogram(o.name || '');
-  return `<div class="official reveal">
+  const lead = i < 2 ? ' lead-official' : '';
+  return `<div class="official${lead} reveal">
     <div class="official-photo">${photo}</div>
     <div>
       <h3>${esc(o.name)}</h3>
@@ -222,6 +223,12 @@ const officeKey = o => (o.acronym || '').trim().toUpperCase()
   for (const o of (off.offices || [])) {
     if (o.status === 'parsed') byKey.set(officeKey(o), o);
   }
+
+  // The Mayor and Vice Mayor lead the grid as wide cards; the rest follow in
+  // the standard three-up. `.lead-official` has been in the stylesheet since
+  // the first build but stopped being applied when this renderer was rewritten.
+  document.getElementById('officials').innerHTML =
+    (d.elected || []).map(renderOfficial).join('');
 
   const departments = d.departments || [];
   const used = new Set();

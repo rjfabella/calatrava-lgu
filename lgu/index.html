@@ -51,6 +51,19 @@
   </div>
 </section>
 
+<!-- DOWNLOADS -->
+<section class="section sand" id="downloads" hidden>
+  <div class="container">
+    <div class="section-head">
+      <span class="s-label">Downloads</span>
+      <h2 class="s-title" id="dlTitle">Forms &amp; <em>permits</em></h2>
+    </div>
+    <p class="dl-lede" id="dlText"></p>
+    <div class="dl-grid" id="dlGroups"><!-- rendered from data/forms.json --></div>
+    <p class="dl-cta"><a class="btn btn-primary" id="dlCta" href="services.html#forms">Go to Forms &amp; Permits</a></p>
+  </div>
+</section>
+
 <!-- eLGU / ONLINE SERVICES BAND -->
 <div class="elgu">
   <div class="elgu-inner">
@@ -256,6 +269,49 @@ function renderSite(s){
   }).join('');
 }
 
+// This page had no escaping helper. services.html and about.html each declare
+// their own at page scope; app.js deliberately does not, because a top-level
+// `const esc` there would collide with theirs in the shared global scope.
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── DOWNLOADS ──
+   The card list comes from data/forms.json, not from site.json, so it can
+   never advertise a category that has no forms behind it. If forms.json is
+   missing or empty the whole section stays hidden rather than sending people
+   to an empty tab. */
+function renderDownloads(site, forms){
+  const groups = (forms && forms.groups || []).filter(g => (g.forms || []).length);
+  if (!groups.length) return;
+
+  const d = site.downloads || {};
+  const sec = document.getElementById('downloads');
+  if (d.title) document.getElementById('dlTitle').textContent = d.title;
+  document.getElementById('dlText').textContent = d.text || '';
+  const cta = document.getElementById('dlCta');
+  if (d.cta) cta.textContent = d.cta;
+  if (d.href) cta.setAttribute('href', d.href);
+
+  const total = groups.reduce((n, g) => n + g.forms.length, 0);
+  document.getElementById('dlGroups').innerHTML = groups.map(g => {
+    const n = g.forms.length;
+    return `<a class="dl-card reveal" href="services.html#forms">
+      <span class="dl-ico" aria-hidden="true">${DL_ICON}</span>
+      <span class="dl-body">
+        <span class="dl-name">${esc(g.title)}</span>
+        <span class="dl-count">${n} form${n === 1 ? '' : 's'}</span>
+      </span>
+    </a>`;
+  }).join('');
+
+  sec.setAttribute('aria-label', `Downloads: ${total} forms`);
+  sec.hidden = false;
+}
+
+const DL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+  stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+  <line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>`;
+
 function renderVisionMission(o){
   document.getElementById('visionIcon').innerHTML = svgIcon('eye', 'vm-ico');
   document.getElementById('missionIcon').innerHTML = svgIcon('flag', 'vm-ico');
@@ -326,12 +382,14 @@ function initHomeSearch(){
 (async function(){
   initChrome('home');
   initHomeSearch();
-  const [site, officials, news] = await Promise.all([
+  const [site, officials, news, forms] = await Promise.all([
     loadJSON('data/site.json', FALLBACK_SITE),
     loadJSON('data/officials.json', { welcome: { name: 'Engr. Robert M. Fabella', role: 'Municipal Mayor', message: ['Welcome to the official website of the Municipality of Calatrava.'] } }),
-    loadJSON('data/news.json', FALLBACK_NEWS)
+    loadJSON('data/news.json', FALLBACK_NEWS),
+    loadJSON('data/forms.json', { groups: [] })
   ]);
   renderSite(site);
+  renderDownloads(site, forms);
   renderVisionMission(officials);
   renderWelcome(officials);
   renderLatestNews({ items: (news.items || []).slice().sort((a, b) => new Date(b.date) - new Date(a.date)) });

@@ -238,7 +238,6 @@ function buildPageBar(){
   bar.setAttribute('aria-hidden', 'true');
   bar.innerHTML = `<div class="page-bar-inner">
     <span class="page-bar-title">${label}</span>
-    <a class="page-bar-top" href="#main">Back to top</a>
   </div>`;
   head.appendChild(bar);
 
@@ -555,12 +554,49 @@ function initPageTransition(){
 }
 
 /** Call once per page: builds header + footer and starts the reveal observer. */
+// A floating Back-to-top, appearing once there is a screenful to come back
+// from. It used to live inside the sticky page-title strip, which only exists
+// on pages with a hero and only after you scroll past it — so the homepage,
+// the longest page on the site, never offered one.
+function buildBackToTop(){
+  if (document.querySelector('.to-top')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="12" y1="19" x2="12" y2="6"/><polyline points="6 12 12 6 18 12"/></svg>`;
+
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    // Scrolling alone does not move focus, so a keyboard user would carry on
+    // from the bottom of the page. Hand focus to the main landmark instead.
+    const main = document.getElementById('main');
+    if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+  });
+
+  document.body.appendChild(btn);
+
+  let on = false;
+  const update = () => {
+    const should = window.scrollY > window.innerHeight * 0.6;
+    if (should !== on) { on = should; btn.classList.toggle('is-on', on); }
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+}
+
 function initChrome(active){
   wrapMain();
   buildHeader(active);
   buildPageBar();
   buildEmergencyBand();
   buildFooter();
+  buildBackToTop();
   initPageTransition();
   observeReveal();
 }

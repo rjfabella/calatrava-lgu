@@ -81,11 +81,52 @@ html{scroll-behavior:smooth}
 .page-bar-inner{max-width:1200px;margin:0 auto;padding:.7rem 2.5rem;display:flex;align-items:center;
   justify-content:space-between;gap:1rem}
 .page-bar-title{font-family:var(--fd);font-size:1.05rem;font-weight:700;color:var(--white);line-height:1.2}
-.page-bar-top{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gl);
-  text-decoration:none;white-space:nowrap;padding:.3rem 0}
-.page-bar-top:hover{color:var(--white)}
 .page-bar-sentinel{height:1px;margin-top:-1px}
 @media(prefers-reduced-motion:reduce){.page-bar{transition:none}}
+
+/* ── HOMEPAGE DOWNLOADS ──
+   A signpost to services.html#forms, not a second copy of it: one card per
+   form group with a live count from forms.json, so it cannot advertise a
+   category that has no forms behind it. */
+.dl-lede{color:var(--muted);max-width:66ch;margin:-.5rem 0 1.5rem}
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.dl-card{display:flex;align-items:center;gap:1.1rem;background:var(--white);
+  border:1px solid var(--border);border-left:4px solid var(--ocean);border-radius:4px;
+  padding:1.25rem 1.4rem;text-decoration:none;color:var(--text);
+  transition:transform .3s,box-shadow .3s}
+.dl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dl-card:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+.dl-ico{flex-shrink:0;display:flex;color:var(--ocean)}
+.dl-ico svg{width:30px;height:30px}
+.dl-body{min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.dl-name{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--deep);line-height:1.35}
+.dl-count{font-size:14.5px;color:var(--muted)}
+.dl-cta{margin-top:1.5rem}
+/* .btn-primary is white-on-dark, for the eLGU band. On this light section it
+   needs to be the solid one, like the header's Services button. */
+.dl-cta .btn-primary{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.dl-cta .btn-primary:hover{background:var(--ocean);border-color:var(--ocean);color:var(--white)}
+@media(max-width:700px){.dl-grid{grid-template-columns:1fr}}
+
+/* ── BACK TO TOP ──
+   A floating button rather than a link inside the sticky page-title strip:
+   the strip only exists on pages with a hero, and only once you have scrolled
+   past it, so the homepage never had one at all. This appears on every page
+   once there is a screenful to come back from. 48px square keeps it a real
+   tap target; it sits clear of the emergency band above the footer. */
+.to-top{position:fixed;right:1.25rem;bottom:1.25rem;z-index:80;
+  width:48px;height:48px;border:0;border-radius:50%;cursor:pointer;
+  background:var(--deep);color:var(--gl);box-shadow:0 4px 16px rgba(0,0,0,.28);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.to-top.is-on{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--ocean);color:var(--white)}
+.to-top:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+.to-top svg{width:22px;height:22px;stroke-width:2.4}
+@media(max-width:600px){.to-top{right:1rem;bottom:1rem}}
+@media(prefers-reduced-motion:reduce){.to-top{transition:none}}
+
 
 /* ── NAV ── */
 .nav{padding:.8rem 2.5rem;background:rgba(248,250,244,.98);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--border);display:flex;align-items:center;justify-content:space-between}
@@ -230,7 +271,10 @@ html{scroll-behavior:smooth}
 .official h3{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--deep);line-height:1.3}
 .official .role{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:.4rem}
 .official .term{font-size:15px;color:var(--muted);margin-top:.3rem}
-.lead-official{grid-column:span 2;display:grid;grid-template-columns:170px 1fr;gap:1.5rem;text-align:left;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.5rem}
+/* The grid is four-up, so a plain card's portrait is ~282px wide. At the
+   original 170px the Mayor's photo came out smaller than a councillor's,
+   inverting the hierarchy the wide card exists to create. */
+.lead-official{grid-column:span 2;display:grid;grid-template-columns:250px 1fr;gap:1.75rem;text-align:left;align-items:center;background:var(--white);border:1px solid var(--border);border-top:4px solid var(--ocean);border-radius:4px;padding:1.5rem}
 .lead-official .official-photo{margin-bottom:0}
 .lead-official h3{font-size:1.45rem}
 .lead-official .lead-quote{font-family:var(--fd);font-style:italic;font-size:1.1rem;color:var(--ocean);margin-top:.6rem;line-height:1.5}
@@ -275,6 +319,11 @@ html{scroll-behavior:smooth}
 .doc-row{background:var(--white);padding:1.4rem 1.7rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);transition:background .3s}
 .doc-row:hover{background:var(--cream)}
 .doc-row svg{width:28px;height:28px;color:var(--ocean);flex-shrink:0;stroke-width:1.6}
+/* The text block is the only flexible child: without this it sizes to its
+   content and wraps early, leaving dead space before the right-hand label
+   instead of using the width the row already has. min-width:0 lets it
+   shrink below its longest word inside a grid cell. */
+.doc-row>span:not(.doc-go){flex:1 1 auto;min-width:0}
 /* Emergency-service pictogram in a tinted disc, so each hotline is
    recognisable at a glance before the label is read. */
 .doc-ico{flex-shrink:0;width:54px;height:54px;border-radius:50%;background:var(--sand);
@@ -747,7 +796,14 @@ footer{background:var(--deep);color:rgba(255,255,255,.88);padding:4rem 2.5rem 2r
   .charter-fact{grid-template-columns:1fr;gap:.15rem}
   [id]{scroll-margin-top:120px}
   .lead-official{grid-column:span 1;grid-template-columns:1fr;text-align:center}
+  /* Two per row on a phone, but the tile has to be allowed to shrink: a grid
+     item's default min-width:auto floors it at the width of "11,342" set at
+     2.5rem plus 3.5rem of padding, which is wider than half a 375px screen and
+     was pushing the page 26px sideways. */
   .stats{grid-template-columns:1fr 1fr}
+  .stat{min-width:0;padding:1.5rem 1rem}
+  .stat-num{font-size:2rem}
+  .stat-lbl{letter-spacing:.06em}
   .news-row{grid-template-columns:1fr;gap:.5rem}
   .footer-grid{grid-template-columns:1fr}
   .emg-inner{gap:.75rem;text-align:center}
