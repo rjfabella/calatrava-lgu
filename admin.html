@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Staff content editor for the Calatrava tourism portal. Municipal staff only.">
 <title>Admin — Calatrava Tourism Portal</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --deep:#0C2233;--ocean:#1A5C7A;--teal:#1E8B72;
-  --gold:#B88A45;--cream:#FAF7F2;--sand:#F0E9DD;
+  --gold:#946F38;--gold-ink:#846332;--cream:#FAF7F2;--sand:#F0E9DD;
   --white:#fff;--muted:#6B7280;--border:#E5E7EB;
   --danger:#DC2626;--success:#16A34A;--warn:#D97706;
   --bg:#F3F4F6;--surface:#fff;
@@ -32,10 +33,10 @@ body{font-family:var(--fb);background:var(--bg);color:#111827;font-size:15.7px;m
 .topbar{background:var(--deep);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:90}
 .topbar-brand{display:flex;align-items:center;gap:.75rem}
 .topbar-brand span{font-family:var(--fd);font-size:1.1rem;color:var(--white)}
-.topbar-brand small{font-size:11.2px;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;display:block}
+.topbar-brand small{font-size:12.5px;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;display:block}
 .topbar-actions{display:flex;align-items:center;gap:.75rem}
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:4px;font-size:13.4px;font-weight:500;border:none;cursor:pointer;transition:all .2s;letter-spacing:.03em;text-decoration:none}
-.btn-sm{padding:.3rem .65rem;font-size:12.3px}
+.btn-sm{padding:.3rem .65rem;font-size:12.5px}
 .btn-ghost{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)}
 .btn-ghost:hover{background:rgba(255,255,255,.2)}
 .btn-primary{background:var(--gold);color:var(--white)}
@@ -51,13 +52,13 @@ body{font-family:var(--fb);background:var(--bg);color:#111827;font-size:15.7px;m
 
 /* ── SIDEBAR ── */
 .sidebar{background:var(--white);border-right:1px solid var(--border);padding:1.25rem 0}
-.sidebar-section{font-size:11.2px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.6rem 1.25rem .4rem;margin-top:.5rem}
+.sidebar-section{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.6rem 1.25rem .4rem;margin-top:.5rem}
 .nav-item{display:flex;align-items:center;gap:.65rem;padding:.6rem 1.25rem;font-size:14.6px;color:#374151;cursor:pointer;transition:background .15s;border-left:3px solid transparent}
 .nav-item:hover{background:var(--bg)}
 .nav-item.active{background:#EFF6FF;color:var(--ocean);border-left-color:var(--ocean);font-weight:500}
 .nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.6}
 .nav-item.active svg{opacity:1}
-.nav-badge{margin-left:auto;font-size:11.2px;background:var(--sand);color:var(--muted);padding:1px 7px;border-radius:10px;font-weight:400}
+.nav-badge{margin-left:auto;font-size:12.5px;background:var(--sand);color:var(--muted);padding:1px 7px;border-radius:10px;font-weight:400}
 .nav-item.active .nav-badge{background:var(--ocean);color:var(--white)}
 
 /* ── MAIN CONTENT ── */
@@ -83,13 +84,13 @@ body{font-family:var(--fb);background:var(--bg);color:#111827;font-size:15.7px;m
 .card-body{padding:1.25rem}
 
 .data-table{width:100%;border-collapse:collapse}
-.data-table th{font-size:12.3px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.6rem .85rem;text-align:left;background:#F9FAFB;border-bottom:1px solid var(--border)}
+.data-table th{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.6rem .85rem;text-align:left;background:#F9FAFB;border-bottom:1px solid var(--border)}
 .data-table td{padding:.7rem .85rem;border-bottom:1px solid var(--border);font-size:14.6px;vertical-align:middle}
 .data-table tr:last-child td{border-bottom:none}
 .data-table tr:hover td{background:#FAFAFA}
 .td-img{width:44px;height:36px;object-fit:cover;border-radius:3px;background:var(--sand)}
 .td-img-ph{width:44px;height:36px;background:linear-gradient(135deg,var(--sand),#ddd);border-radius:3px;flex-shrink:0;display:inline-block}
-.badge{display:inline-block;font-size:11.2px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+.badge{display:inline-block;font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
 .badge-beach{background:#DBEAFE;color:#1E40AF}
 .badge-falls{background:#D1FAE5;color:#065F46}
 .badge-resort{background:#FEF3C7;color:#92400E}
@@ -120,9 +121,9 @@ body{font-family:var(--fb);background:var(--bg);color:#111827;font-size:15.7px;m
 .ip-tile{position:relative;border:2px solid var(--border);border-radius:5px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--sand)}
 .ip-tile img{width:100%;height:100%;object-fit:cover;display:block}
 .ip-tile.sel{border-color:var(--ocean)}
-.ip-badge{position:absolute;top:4px;left:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ocean);color:#fff;font-size:12.3px;font-weight:600;display:none;align-items:center;justify-content:center}
+.ip-badge{position:absolute;top:4px;left:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ocean);color:#fff;font-size:12.5px;font-weight:600;display:none;align-items:center;justify-content:center}
 .ip-tile.sel .ip-badge{display:flex}
-.ip-name{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:10.1px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-name{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:12.5px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ip-empty{grid-column:1/-1;font-size:14.6px;color:var(--muted);padding:2rem;text-align:center}
 
 /* ── FORM ── */
@@ -134,12 +135,12 @@ label{font-size:13.4px;font-weight:500;color:#374151}
 input,select,textarea{font-family:var(--fb);font-size:14.6px;border:1px solid var(--border);border-radius:4px;padding:.5rem .75rem;width:100%;outline:none;transition:border-color .2s;background:var(--white)}
 input:focus,select:focus,textarea:focus{border-color:var(--ocean)}
 textarea{resize:vertical;min-height:80px}
-.hint{font-size:12.3px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted)}
 .form-check{display:flex;align-items:center;gap:.5rem}
 .form-check input{width:auto}
 .img-preview{width:80px;height:60px;object-fit:cover;border-radius:3px;border:1px solid var(--border);margin-top:.5rem;display:none}
 .tag-list{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
-.tag-item{font-size:12.3px;background:var(--sand);padding:2px 8px;border-radius:3px;display:flex;align-items:center;gap:.3rem}
+.tag-item{font-size:12.5px;background:var(--sand);padding:2px 8px;border-radius:3px;display:flex;align-items:center;gap:.3rem}
 .tag-item button{background:none;border:none;cursor:pointer;color:var(--muted);font-size:13.4px;line-height:1;padding:0}
 
 /* ── IMPORT / EXPORT SECTION ── */
@@ -152,7 +153,7 @@ textarea{resize:vertical;min-height:80px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
 .stat-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1.25rem}
 .stat-card-num{font-family:var(--fd);font-size:2rem;color:var(--deep);margin-bottom:.2rem}
-.stat-card-label{font-size:12.3px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat-card-label{font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stat-card-input{margin-top:.75rem}
 
 /* ── RESPONSIVE ── */
@@ -172,12 +173,12 @@ textarea{resize:vertical;min-height:80px}
     <img src="assets/logos/CalatravaTourismLogo.png" alt="Experience Calatrava — Tourism Logo" style="width:110px;height:auto;margin:0 auto 1.25rem;display:block" onerror="this.style.display='none'">
     <h1>Admin Portal</h1>
     <p>Calatrava Tourism Council<br>Municipality of Calatrava<br>Province of Romblon</p>
-    <input type="password" id="pwInput" placeholder="Admin password or GitHub token" autocomplete="current-password">
+    <input type="password" id="pwInput" placeholder="Admin password or GitHub token" autocomplete="current-password" aria-label="Admin password or GitHub token">
     <button onclick="doLogin()">Sign In</button>
     <p class="auth-error" id="authErr" role="alert">Incorrect password. Try again.</p>
     <p style="font-size:12.8px;color:var(--muted);margin-top:1rem;margin-bottom:0;line-height:1.6;text-align:left">To publish, paste a fine-grained GitHub token for <strong>rjfabella/calatrava-lgu</strong> with <strong>Contents: Read and write</strong>. It is remembered on this device, after which the admin password signs you in. Without one you can still edit and Export JSON, but Save will not publish.</p>
     <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(0,0,0,0.1);display:flex;justify-content:center;">
-      <img src="https://hits.sh/rjfabella.github.io/calatrava-tourism-portal.svg?label=Site%20Visits&color=1A5C7A" alt="Site Visits">
+      <img src="https://hits.sh/calatravaromblon.gov.ph.svg?label=Site%20Visits&color=1A5C7A" alt="Site Visits">
     </div>
   </div>
 </div>
@@ -281,7 +282,7 @@ textarea{resize:vertical;min-height:80px}
           <div class="card-header">
             <h3>All Destinations</h3>
             <div style="display:flex;gap:.5rem;align-items:center">
-              <select id="destFilter" onchange="renderDestTable()" style="width:auto;padding:.3rem .65rem;font-size:13.4px">
+              <select id="destFilter" aria-label="Filter by destination" onchange="renderDestTable()" style="width:auto;padding:.3rem .65rem;font-size:13.4px">
                 <option value="all">All categories</option>
                 <option value="beach">Beach / Island</option>
                 <option value="falls">Waterfalls</option>
@@ -465,7 +466,7 @@ textarea{resize:vertical;min-height:80px}
       <button class="modal-close" onclick="closeImgPicker()">&times;</button>
     </div>
     <div class="modal-body">
-      <input type="file" id="ipFileInput" accept="image/*" multiple style="display:none" onchange="ipUpload(this.files); this.value=''">
+      <input type="file" id="ipFileInput" aria-label="Choose an image to upload" accept="image/*" multiple style="display:none" onchange="ipUpload(this.files); this.value=''">
       <div class="ip-drop" id="ipDrop" onclick="document.getElementById('ipFileInput').click()">
         <strong>Click to upload</strong> or drag &amp; drop photos here — saved to <code id="ipFolder"></code>
       </div>
@@ -480,7 +481,7 @@ textarea{resize:vertical;min-height:80px}
 </div>
 
 <!-- HIDDEN FILE INPUT -->
-<input type="file" id="importFileInput" accept=".json" style="display:none" onchange="handleImportFile(event)">
+<input type="file" id="importFileInput" aria-label="Choose a JSON file to import" accept=".json" style="display:none" onchange="handleImportFile(event)">
 
 <script>
 // ══ STATE ══
@@ -1148,7 +1149,7 @@ function renderActivities() {
       </div>
       <div class="card-body">
         <p style="font-size:14.6px;color:var(--muted);margin-bottom:.5rem">${a.description}</p>
-        <p style="font-size:13.4px;color:var(--gold);font-weight:500">${a.rate}</p>
+        <p style="font-size:13.4px;color:var(--gold-ink);font-weight:500">${a.rate}</p>
       </div>
     </div>`).join('');
 }
@@ -1218,7 +1219,7 @@ function renderAccommodation() {
   document.getElementById('accommodationList').innerHTML = items.map((a, i) => `
     <div class="card" style="margin-bottom:1rem">
       <div class="card-header">
-        <h3>${a.name} <span style="font-size:12.3px;color:var(--gold);font-weight:400;margin-left:.5rem">${a.type}</span></h3>
+        <h3>${a.name} <span style="font-size:12.5px;color:var(--gold-ink);font-weight:400;margin-left:.5rem">${a.type}</span></h3>
         <div style="display:flex;gap:.5rem">
           <button class="btn btn-outline btn-sm" onclick="openAccomModal(${i})">Edit</button>
           <button class="btn btn-danger btn-sm" onclick="deleteAccom(${i})">Delete</button>
@@ -1229,8 +1230,8 @@ function renderAccommodation() {
         <div>
           <p style="font-size:13.4px;color:var(--muted)">Brgy. ${a.barangay}</p>
           <p style="font-size:14.6px;margin-top:.25rem">${a.description}</p>
-          <p style="font-size:12.3px;margin-top:.4rem;color:${a.lat && a.lng ? 'var(--success)' : 'var(--muted)'}">${a.lat && a.lng ? `📍 ${a.lat}, ${a.lng}` : '📍 No coordinates set'}</p>
-          ${a.phone || a.facebook ? `<p style="font-size:12.3px;margin-top:.25rem;color:var(--muted)">${a.phone ? '📞 ' + a.phone : ''}${a.phone && a.facebook ? ' · ' : ''}${a.facebook ? '🔗 ' + a.facebook : ''}</p>` : ''}
+          <p style="font-size:12.5px;margin-top:.4rem;color:${a.lat && a.lng ? 'var(--success)' : 'var(--muted)'}">${a.lat && a.lng ? `📍 ${a.lat}, ${a.lng}` : '📍 No coordinates set'}</p>
+          ${a.phone || a.facebook ? `<p style="font-size:12.5px;margin-top:.25rem;color:var(--muted)">${a.phone ? '📞 ' + a.phone : ''}${a.phone && a.facebook ? ' · ' : ''}${a.facebook ? '🔗 ' + a.facebook : ''}</p>` : ''}
         </div>
       </div>
     </div>`).join('');
@@ -1296,7 +1297,7 @@ function renderEstablishments() {
   el.innerHTML = items.map((e, i) => `
     <div class="card" style="margin-bottom:1rem">
       <div class="card-header">
-        <h3>${e.name || '(unnamed)'} <span style="font-size:12.3px;color:var(--gold);font-weight:400;margin-left:.5rem">${estabLabel(e.category)}</span></h3>
+        <h3>${e.name || '(unnamed)'} <span style="font-size:12.5px;color:var(--gold-ink);font-weight:400;margin-left:.5rem">${estabLabel(e.category)}</span></h3>
         <div style="display:flex;gap:.5rem">
           <button class="btn btn-outline btn-sm" onclick="openEstabModal(${i})">Edit</button>
           <button class="btn btn-danger btn-sm" onclick="deleteEstab(${i})">Delete</button>
@@ -1306,8 +1307,8 @@ function renderEstablishments() {
         ${e.image ? `<img src="${fixAssetPath(e.image)}" onerror="this.style.display='none'" style="width:80px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0">` : '<div style="width:80px;height:60px;background:var(--sand);border-radius:4px;flex-shrink:0"></div>'}
         <div>
           ${e.address ? `<p style="font-size:13.4px;color:var(--muted)">${e.address}</p>` : ''}
-          <p style="font-size:12.3px;margin-top:.4rem;color:${e.mapsUrl ? 'var(--success)' : 'var(--muted)'}">${e.mapsUrl ? '📍 Google Maps link set' : '📍 No maps link'}</p>
-          ${e.phone || e.socials ? `<p style="font-size:12.3px;margin-top:.25rem;color:var(--muted)">${e.phone ? '📞 ' + e.phone : ''}${e.phone && e.socials ? ' · ' : ''}${e.socials ? '🔗 ' + e.socials : ''}</p>` : ''}
+          <p style="font-size:12.5px;margin-top:.4rem;color:${e.mapsUrl ? 'var(--success)' : 'var(--muted)'}">${e.mapsUrl ? '📍 Google Maps link set' : '📍 No maps link'}</p>
+          ${e.phone || e.socials ? `<p style="font-size:12.5px;margin-top:.25rem;color:var(--muted)">${e.phone ? '📞 ' + e.phone : ''}${e.phone && e.socials ? ' · ' : ''}${e.socials ? '🔗 ' + e.socials : ''}</p>` : ''}
         </div>
       </div>
     </div>`).join('');
@@ -1378,7 +1379,7 @@ function renderVideos() {
         <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" style="width:120px;height:68px;object-fit:cover;border-radius:4px;flex-shrink:0" alt="">
         <div>
           <p style="font-size:13.4px;color:var(--muted)">${v.caption || ''}</p>
-          <p style="font-size:12.3px;margin-top:.35rem"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">youtube.com/watch?v=${v.id}</a></p>
+          <p style="font-size:12.5px;margin-top:.35rem"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">youtube.com/watch?v=${v.id}</a></p>
         </div>
       </div>
     </div>`).join('') || '<p style="font-size:14.6px;color:var(--muted)">No videos yet — click "+ Add Video" and paste a YouTube link.</p>';
@@ -1537,7 +1538,7 @@ function renderAbout() {
           ${stats.map((s,i)=>`
             <div style="border:1px solid var(--border);border-radius:4px;padding:.85rem">
               <div style="font-family:var(--fd);font-size:1.75rem;margin-bottom:.35rem">${s.value}<sup style="font-size:.8rem">${s.suffix}</sup></div>
-              <div style="font-size:12.3px;color:var(--muted);margin-bottom:.5rem">${s.label}</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-bottom:.5rem">${s.label}</div>
               <div class="form-group" style="margin-bottom:.4rem"><label>Value</label><input value="${s.value}" oninput="updateStat(${i},'value',this.value)"></div>
               <div class="form-group" style="margin-bottom:.4rem"><label>Suffix</label><input value="${s.suffix}" oninput="updateStat(${i},'suffix',this.value)" placeholder="hrs"></div>
               <div class="form-group"><label>Label</label><input value="${s.label}" oninput="updateStat(${i},'label',this.value)"></div>
@@ -1576,9 +1577,9 @@ function renderContact() {
         ${contacts.map((ct,i)=>`
           <div style="border:1px solid var(--border);border-radius:4px;padding:.85rem;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:flex-start">
             <div>
-              <span style="font-size:11.2px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em">${ct.label}</span>
+              <span style="font-size:12.5px;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.1em">${ct.label}</span>
               <p style="font-size:16.8px;font-weight:500;margin:.2rem 0">${ct.value}</p>
-              <p style="font-size:12.3px;color:var(--muted)">${ct.href}</p>
+              <p style="font-size:12.5px;color:var(--muted)">${ct.href}</p>
             </div>
             <div style="display:flex;gap:.35rem;flex-shrink:0">
               <button class="btn btn-outline btn-sm" onclick="openContactModal(${i})">Edit</button>

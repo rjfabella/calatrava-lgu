@@ -92,6 +92,17 @@ Each half owns its own `assets/` and `data/`; neither reads the other's.
   tourism nav means editing every page; don't assume `initChrome` exists here.
 - **Fonts**: Cormorant Garamond + Jost (the LGU half uses a different pair —
   see below).
+- **Accessibility tokens (2026-12-01)**: the five main tourism pages share a
+  byte-identical `:root`, so fix colour there once and it lands everywhere.
+  `--gold` is for **fills and rules only**; text uses **`--gold-ink`** on light
+  backgrounds and **`--gl`** on dark ones (no single gold clears 4.5:1 on both).
+  Nothing renders below **12.5px**, the same floor as the LGU half — and the
+  nav carries `white-space:nowrap`, because the floor is wide enough to wrap
+  the bar at ~1280px without it.
+- **`privacy.html`** (root) is the tourism half's own privacy notice, linked
+  from every tourism footer. It exists because the domain root loads a hits.sh
+  visit counter and YouTube embeds, which the LGU notice does not cover; that
+  notice is scoped to `/lgu/`. **Update it before adding any form or tracker.**
 - **`admin.html`** is the staff content editor: it commits `data/*.json`
   straight to this repo through the GitHub Contents API (`GH_REPO`,
   `GH_BRANCH` at the top of its script) with a fine-grained PAT, and uploads

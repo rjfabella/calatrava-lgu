@@ -82,6 +82,75 @@ municipal government.
   device is scoped to the archived repo, so the content editor cannot publish
   until it is replaced.
 
+## 2026-12-01 — full-site QA, and the fixes it produced
+
+Functional QA of all 17 pages, both halves. The LGU half came through almost
+clean; nearly everything found was on the tourism half, which has never had
+the accessibility pass the government half got in Sept 2026.
+
+**Fixed**
+- **The visitor gate was not a modal in any keyboard sense.** It carried
+  `role="dialog" aria-modal="true"`, and the blur rule sets
+  `pointer-events:none` behind it — which stops the mouse and nothing else.
+  Focus began on `<body>`, two Tabs put you in the nav behind an opaque
+  overlay, and Escape did nothing. Now moves focus in, traps Tab, closes on
+  Escape (as "Tourist"), and restores focus on close.
+- **The activity modal** on destinations took no focus either. Escape and
+  click-outside already worked. Its triggers were `<a href="#">` with
+  `preventDefault` — now real `<button>`s, since they open a dialog and were
+  never links.
+- **Tourism contrast and type.** `:root` is byte-identical across the five
+  tourism pages, so the tokens fixed in one place fixed all five:
+  `--muted` #717B7B→#626B6B, and a new **`--gold-ink` #846332** for the 29
+  `color:var(--gold)` uses, leaving `--gold` for fills and rules (then
+  darkened to #946F38 so white text on gold badges clears 4.5:1). Footer
+  credit text was 12–28% white on navy (1.44–2.50:1) and is now 75%. Badge
+  scrims raised to .95, category colours darkened, Facebook blue #1877F2 →
+  #1256AE. **Every font-size below 12.5px raised to 12.5px**, matching the
+  LGU floor — 94 undersized styles down to **zero site-wide**.
+- `accommodation.json` had 12 image paths with **Windows backslashes** and 8
+  with no extension. Not broken in practice — `fixAssetPath()` rewrites them
+  at runtime — but normalised at source, since the helper hard-codes `.jpg`
+  and any new consumer that forgets it breaks.
+- admin.html: four unlabelled controls given `aria-label`; meta description
+  added, and to 404.html.
+- The destinations lightbox had `<img src="">`, which re-requests the page in
+  some browsers. The `src` attribute is simply gone now; the lightbox is
+  `opacity:0` until opened, so nothing shows.
+- The visit counter was still keyed to `rjfabella.github.io/
+  calatrava-tourism-portal` — the **archived** repo — so it counted the wrong
+  site. Re-keyed to `calatravaromblon.gov.ph`.
+
+**Privacy (RA 10173), RJ's call: amend the tourism side.** `lgu/privacy.html`
+claimed "no advertising or analytics trackers" and named only Google Fonts,
+Maps and GitHub — but the domain root runs a **hits.sh visit counter**, plus
+YouTube, Facebook, Instagram and two googleapis hosts, and the tourism half
+had **no privacy notice at all**. New **`/privacy.html`** discloses all of it
+in a table, linked from every tourism footer; the LGU notice is now explicitly
+scoped to `/lgu/` and points across. The counter stays.
+
+**A regression I caused and caught:** raising the type floor widened the logo
+subtitle enough to **wrap the tourism nav onto two lines at ~1280px**, with
+the CTA overflowing its box. Caught by screenshot, not by the numeric suites —
+they reported "no overflow" because the nav wrapped rather than overflowed.
+Fixed with `white-space:nowrap` on the nav items and two tightening
+breakpoints. **Lesson: a wrap is not an overflow; look at the page.**
+
+**Six findings I reported and then disproved** — worth recording so nobody
+re-opens them. `tel:911` is the real PH emergency number, not a stub. The LGU
+stat tiles read 1.00:1 only because my first checker did not composite rgba
+alpha. The tourism nav reads ~1.06:1 because the hero is a *sibling*, not an
+ancestor — it is white on a dark photo and fine. The giant "404" and the route
+step numbers are deliberate watermarks at 8–12% alpha. The activity-card text
+sits on a photo with a scrim. And the tourism homepage "timeout", the Google
+Maps embed and hits.sh all fail only because this container's proxy blocks
+those hosts. **I also wrongly reported the accommodation images as 404s and
+the booking cards as dead links; both were wrong and are corrected above.**
+
+Final state: 17/17 pages with no JS errors, no broken images, no missing alt,
+no unlabelled inputs, no undersized text, no 375px overflow; 57 internal links
+all resolve; the 11 remaining contrast readings are the false positives above.
+
 ## 2026-11-16, eighth pass — UI fixes, including one regression I shipped
 
 **I broke the elected-officials grid in the sixth pass and it went live.**

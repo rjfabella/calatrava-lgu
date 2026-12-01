@@ -29,8 +29,8 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --deep:#0C2233;--ocean:#1A5C7A;--teal:#1E8B72;
-  --sand:#F0E9DD;--cream:#FAF7F2;--gold:#B88A45;--gl:#D4A86A;
-  --white:#fff;--text:#1C1C1C;--muted:#717B7B;--border:rgba(12,34,51,.1);
+  --sand:#F0E9DD;--cream:#FAF7F2;--gold:#946F38;--gold-ink:#846332;--gl:#D4A86A;
+  --white:#fff;--text:#1C1C1C;--muted:#626B6B;--border:rgba(12,34,51,.1);
   --fd:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --fb:'Jost','Segoe UI',system-ui,sans-serif;
 }
@@ -43,7 +43,7 @@ body{font-family:var(--fb);background:var(--cream);color:var(--text);overflow-x:
 .nav-seal{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
 .nav-seal img{width:100%;height:100%;object-fit:cover}
 .nav-name{font-family:var(--fd);font-size:17.9px;font-weight:500;color:var(--deep);letter-spacing:.03em;line-height:1.15}
-.nav-name small{display:block;font-size:11.2px;font-family:var(--fb);font-weight:300;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.nav-name small{display:block;font-size:12.5px;font-family:var(--fb);font-weight:300;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
 .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
 .nav-links a{font-size:12.9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s}
 .nav-links a:hover,.nav-links a.active{color:var(--deep)}
@@ -67,9 +67,9 @@ body{font-family:var(--fb);background:var(--cream);color:var(--text);overflow-x:
 .page-hero::before{content:'';position:absolute;inset:0;background:url('assets/destinations/Destinations_CoveAurelio1_web.jpg') center/cover no-repeat;opacity:.18}
 .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
 .breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem}
-.breadcrumb a{font-size:12.3px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;transition:color .3s}
+.breadcrumb a{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;transition:color .3s}
 .breadcrumb a:hover{color:var(--gl)}
-.breadcrumb span{font-size:12.3px;color:rgba(255,255,255,.25)}
+.breadcrumb span{font-size:12.5px;color:rgba(255,255,255,.75)}
 .page-hero h1{font-family:var(--fd);font-size:clamp(3rem,7vw,6rem);font-weight:300;color:var(--white);line-height:.95;margin-bottom:1rem}
 .page-hero h1 em{font-style:italic;color:var(--gl)}
 .page-hero p{font-size:16.8px;color:rgba(255,255,255,.78);max-width:560px;line-height:1.8}
@@ -87,7 +87,7 @@ body{font-family:var(--fb);background:var(--cream);color:var(--text);overflow-x:
 /* ── TOWN MAP ── */
 .estmap-section{max-width:1200px;margin:0 auto;padding:3.25rem 2.5rem 0}
 .estmap-head{margin-bottom:1.5rem}
-.estmap-head .s-label{display:block;font-size:12.3px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.estmap-head .s-label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.5rem}
 .estmap-head h2{font-family:var(--fd);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:300;color:var(--deep);line-height:1.1}
 .estmap-head h2 em{font-style:italic;color:var(--ocean)}
 .estmap-head p{font-size:15.7px;color:var(--muted);margin-top:.4rem;max-width:560px;line-height:1.7}
@@ -111,20 +111,20 @@ body{font-family:var(--fb);background:var(--cream);color:var(--text);overflow-x:
 .est-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;z-index:1}
 .est-card:hover .est-img{transform:scale(1.05)}
 .est-ph-icon{width:48px;height:48px;color:rgba(255,255,255,.9)}
-.est-badge{position:absolute;top:.85rem;left:.85rem;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10.1px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px;border-radius:2px;color:var(--white);backdrop-filter:blur(6px)}
+.est-badge{position:absolute;top:.85rem;left:.85rem;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px;border-radius:2px;color:var(--white);backdrop-filter:blur(6px)}
 .est-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;flex:1}
-.est-type{font-size:10.6px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+.est-type{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.45rem}
 .est-name{font-family:var(--fd);font-size:1.55rem;font-weight:400;color:var(--deep);line-height:1.15;margin-bottom:.5rem}
 .est-addr{display:flex;align-items:flex-start;gap:7px;font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:1.25rem;flex:1}
 .est-addr svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;color:var(--ocean)}
 .est-actions{display:flex;flex-wrap:wrap;gap:.5rem}
-.est-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.3px;font-weight:500;letter-spacing:.06em;text-decoration:none;padding:8px 14px;border-radius:3px;transition:all .2s;border:1.5px solid transparent;white-space:nowrap}
+.est-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-decoration:none;padding:8px 14px;border-radius:3px;transition:all .2s;border:1.5px solid transparent;white-space:nowrap}
 .est-btn svg{width:13px;height:13px;flex-shrink:0}
 .est-btn-call{background:var(--deep);color:var(--white);border-color:var(--deep)}
 .est-btn-call:hover{background:var(--ocean);border-color:var(--ocean)}
 .est-btn-web{background:transparent;color:var(--ocean);border-color:var(--ocean)}
 .est-btn-web:hover{background:var(--ocean);color:var(--white)}
-.est-btn-map{background:transparent;color:var(--gold);border-color:var(--gold)}
+.est-btn-map{background:transparent;color:var(--gold-ink);border-color:var(--gold-ink)}
 .est-btn-map:hover{background:var(--gold);color:var(--white)}
 
 /* ── EMPTY STATE ── */
@@ -141,13 +141,13 @@ footer{background:var(--deep);padding:4.5rem 2.5rem 2rem}
 .f-logos img{width:36px;height:36px;object-fit:contain;opacity:.7;border-radius:50%}
 .f-social{display:flex;gap:10px}
 .f-social a{width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:2px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);text-decoration:none;transition:border-color .3s,color .3s}
-.f-social a:hover{border-color:var(--gold);color:var(--gold)}
-.f-col h4{font-size:11.2px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:1.25rem}
+.f-social a:hover{border-color:var(--gold-ink);color:var(--gold-ink)}
+.f-col h4{font-size:12.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:1.25rem}
 .f-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
 .f-col ul a{font-size:14.6px;color:rgba(255,255,255,.7);text-decoration:none;transition:color .3s}
 .f-col ul a:hover{color:var(--white)}
 .footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.footer-bottom p{font-size:12.3px;color:rgba(255,255,255,.28)}
+.footer-bottom p{font-size:12.5px;color:rgba(255,255,255,.75)}
 
 /* ── QUICK BAR ── */
 .quick-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--deep);box-shadow:0 -1px 0 rgba(255,255,255,.08)}
@@ -189,6 +189,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .reveal{opacity:1!important;transform:none!important;transition:none!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* The type floor widened the logo subtitle and the nav links enough to wrap
+   the bar at ~1280px. Keep each item on one line and let the row tighten
+   instead of breaking. */
+.nav-logo,.nav-name,.nav-logo small,.nav-links a,.nav-cta{white-space:nowrap}
+@media(max-width:1400px){.nav{padding-left:1.5rem;padding-right:1.5rem}.nav-links{gap:1.35rem}}
+@media(max-width:1150px){.nav-links{gap:1rem}.nav-links a{letter-spacing:.07em}}
 </style>
 </head>
 <body>
@@ -349,11 +356,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
   <div class="footer-bottom">
     <p>&copy; 2026 Municipality of Calatrava, Romblon. All rights reserved.</p>
-    <p>Republic of the Philippines</p>
+    <p>Republic of the Philippines &middot; <a href="privacy.html" style="color:var(--gl)">Privacy Notice</a></p>
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="color:rgba(255,255,255,.12);font-size:11.2px;letter-spacing:.08em;">Developed by <a href="https://rjfabella.github.io/rj-portfolio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;transition:color .3s" onmouseover="this.style.color='rgba(255,255,255,.4)'" onmouseout="this.style.color='inherit'">RJ Fabella</a></span>
-      <span style="color:rgba(255,255,255,.12);font-size:11.2px;">|</span>
-      <a href="admin.html" style="color:rgba(255,255,255,.12);font-size:11.2px;letter-spacing:.08em;text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(255,255,255,.4)'" onmouseout="this.style.color='rgba(255,255,255,.12)'">Staff Portal</a>
+      <span style="color:rgba(255,255,255,.75);font-size:12.5px;letter-spacing:.08em;">Developed by <a href="https://rjfabella.github.io/rj-portfolio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;transition:color .3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='inherit'">RJ Fabella</a></span>
+      <span style="color:rgba(255,255,255,.75);font-size:12.5px;">|</span>
+      <a href="admin.html" style="color:rgba(255,255,255,.75);font-size:12.5px;letter-spacing:.08em;text-decoration:none;transition:color .3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.75)'">Staff Portal</a>
     </div>
   </div>
 </footer>
@@ -387,14 +394,14 @@ const ICONS = {
   events:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
 };
 const CATEGORIES = {
-  dining:  { label:'Dining',   color:'#C2603E' },
+  dining:  { label:'Dining',   color:'#B75A3A' },
   cafe:    { label:'Café',     color:'#8A6D3B' },
-  shop:    { label:'Shop',     color:'#2A7FA8' },
-  pharmacy:{ label:'Pharmacy', color:'#2E8B57' },
+  shop:    { label:'Shop',     color:'#297CA4' },
+  pharmacy:{ label:'Pharmacy', color:'#2B8352' },
   clinic:  { label:'Clinic',   color:'#C0455B' },
   gym:     { label:'Gym',      color:'#5E6B8B' },
   church:  { label:'Church',   color:'#7A5C9E' },
-  events:  { label:'Events Place', color:'#D4A86A' }
+  events:  { label:'Events Place', color:'#996C2C' }
 };
 const CAT_ORDER = ['dining','cafe','shop','pharmacy','clinic','gym','church','events'];
 const OTHER = { label:'Place', color:'#4A6572' };

@@ -1,7 +1,7 @@
 // Calatrava PWA Service Worker
 // Scope is the whole domain, so this sits in front of both halves of the site:
 // the tourism portal at "/" and the LGU government portal at "/lgu/".
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const SHELL_CACHE = `calatrava-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `calatrava-runtime-${CACHE_VERSION}`;
 
@@ -14,6 +14,7 @@ const SHELL_ASSETS = [
   "/accommodation.html",
   "/establishments.html",
   "/getting-here.html",
+  "/privacy.html",
   "/404.html",
   "/assets/emergency.css",
   "/assets/i18n.js",
